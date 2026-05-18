@@ -8,7 +8,7 @@ A standalone local YouTube downloader tool for content you own or are authorized
 - Pick MP4 quality caps from best down to 360p
 - Fetch metadata for a single video
 - List videos from a YouTube channel or playlist
-- Queue multiple downloads with progress, retry, cancel, import, and export
+- Queue multiple downloads as MP4 or MP3 with progress, retry, cancel, import, and export
 - Browse and delete local downloads
 - Export completed MP4 downloads as a `.tar.gz` bundle
 

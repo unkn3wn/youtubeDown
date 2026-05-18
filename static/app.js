@@ -503,6 +503,7 @@
       renderChannelVideos(data);
     });
     $("channel-queue-mp4-btn").addEventListener("click", () => state.channelVideos.forEach((video) => enqueueDownload(video.url, "mp4", selectedQuality(), "channel", video.title)));
+    $("channel-queue-mp3-btn").addEventListener("click", () => state.channelVideos.forEach((video) => enqueueDownload(video.url, "mp3", "best", "channel", video.title)));
     $("queue-start-btn").addEventListener("click", runQueue);
     $("queue-pause-btn").addEventListener("click", pauseQueue);
     $("queue-retry-failed-btn").addEventListener("click", () => {

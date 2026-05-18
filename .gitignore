@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.venv/
+app.db
+downloads/*
+bundles/*
+!downloads/.gitkeep
+!bundles/.gitkeep

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YouTube Tool</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">LOCAL TOOL</p>
+      <h1>YouTube Tool</h1>
+      <p class="subtitle">Download and organize content you own or are authorized to save.</p>
+    </div>
+    <nav class="tabs" aria-label="Views">
+      <button type="button" class="tab is-active" data-page="direct">Direct</button>
+      <button type="button" class="tab" data-page="channel">Channel</button>
+      <button type="button" class="tab" data-page="queue">Queue</button>
+      <button type="button" class="tab" data-page="downloads">Downloads</button>
+      <button type="button" class="tab" data-page="jobs">Jobs</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="status-strip" id="dependency-status">Checking tools...</section>
+
+    <section id="page-direct" class="page">
+      <div class="panel">
+        <h2>Direct Download</h2>
+        <div class="form-grid">
+          <label>
+            YouTube URL
+            <input id="direct-url" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+          </label>
+          <label>
+            Quality
+            <select id="quality">
+              <option value="best">Best</option>
+              <option value="2160">2160p</option>
+              <option value="1440">1440p</option>
+              <option value="1080">1080p</option>
+              <option value="720">720p</option>
+              <option value="480">480p</option>
+              <option value="360">360p</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="info-btn" type="button">Load Info</button>
+          <button id="download-mp4-btn" type="button">Download MP4</button>
+          <button id="download-mp3-btn" type="button">Download MP3</button>
+          <button id="queue-mp4-btn" type="button" class="secondary">Queue MP4</button>
+          <button id="queue-mp3-btn" type="button" class="secondary">Queue MP3</button>
+        </div>
+        <div id="video-info" class="result hidden"></div>
+        <div id="progress-wrap" class="progress-wrap hidden">
+          <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+          <div id="progress-text" class="muted">Idle</div>
+          <button id="cancel-btn" type="button" class="danger hidden">Cancel</button>
+        </div>
+        <div id="save-actions" class="actions"></div>
+      </div>
+    </section>
+
+    <section id="page-channel" class="page hidden">
+      <div class="panel">
+        <h2>Channel Or Playlist</h2>
+        <div class="form-grid">
+          <label>
+            URL
+            <input id="channel-url" type="url" placeholder="https://www.youtube.com/@channel or playlist URL" />
+          </label>
+          <label>
+            Max results
+            <input id="channel-max" type="number" min="1" max="50" value="20" />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="channel-fetch-btn" type="button">Fetch Videos</button>
+          <button id="channel-queue-mp4-btn" type="button" class="secondary">Queue All MP4</button>
+        </div>
+        <p id="channel-summary" class="muted"></p>
+        <div id="channel-list" class="list"></div>
+      </div>
+    </section>
+
+    <section id="page-queue" class="page hidden">
+      <div class="panel">
+        <h2>Queue</h2>
+        <div class="actions">
+          <button id="queue-start-btn" type="button">Start</button>
+          <button id="queue-pause-btn" type="button" class="secondary">Pause</button>
+          <button id="queue-retry-failed-btn" type="button" class="secondary">Retry Failed</button>
+          <button id="queue-clear-finished-btn" type="button" class="secondary">Clear Finished</button>
+          <button id="queue-clear-all-btn" type="button" class="danger">Clear All</button>
+        </div>
+        <div class="form-grid compact">
+          <label>
+            Search
+            <input id="queue-search" type="search" placeholder="Filter queue" />
+          </label>
+          <label>
+            Sort
+            <select id="queue-sort">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="status">Status</option>
+            </select>
+          </label>
+          <label>
+            Max retries
+            <input id="queue-retry-max" type="number" min="0" max="5" value="2" />
+          </label>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div id="queue-progress-bar" class="progress-bar"></div></div>
+          <div id="queue-progress-text" class="muted">Queue progress: 0% / 100</div>
+        </div>
+        <p id="queue-summary" class="muted"></p>
+        <div class="actions">
+          <button id="queue-export-json-btn" type="button" class="secondary">Export JSON</button>
+          <button id="queue-import-json-btn" type="button" class="secondary">Import JSON</button>
+          <input id="queue-import-file" type="file" accept="application/json,.json" hidden />
+          <button id="queue-export-mp4-btn" type="button" class="secondary">Export MP4 Bundle</button>
+          <button id="queue-clean-bundles-btn" type="button" class="secondary">Clean Bundles</button>
+        </div>
+        <div id="queue-list" class="list"></div>
+      </div>
+    </section>
+
+    <section id="page-downloads" class="page hidden">
+      <div class="panel">
+        <h2>Downloads</h2>
+        <div class="actions">
+          <button id="downloads-refresh-btn" type="button">Refresh</button>
+          <button id="downloads-cleanup-btn" type="button" class="secondary">Cleanup</button>
+          <label class="inline-label">Keep latest <input id="downloads-keep-latest" type="number" min="0" value="200" /></label>
+        </div>
+        <p id="downloads-list-summary" class="muted"></p>
+        <div id="downloads-list" class="list"></div>
+      </div>
+    </section>
+
+    <section id="page-jobs" class="page hidden">
+      <div class="panel">
+        <h2>Jobs</h2>
+        <div class="actions"><button id="jobs-refresh-btn" type="button">Refresh</button></div>
+        <div id="jobs-list" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
